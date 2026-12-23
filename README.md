@@ -10,7 +10,8 @@ Built and flashed entirely from the command line with `arduino-cli` and a Makefi
 
 - **Board:** ESP32-2432S028R ("Cheap Yellow Display", CYD): ESP32-WROOM-32, 2.8" 320x240 TFT,
   XPT2046 resistive touch, RGB LED, light sensor, SD slot, speaker output.
-  The one used here: <https://www.amazon.com/dp/B0GX5X7BH6>
+  The one used here was sold as a "2 Pack ESP32 CYD Cheap Yellow Display, 2.8" Touch Screen
+  Display ESP32-2432S028R": <https://www.amazon.com/dp/B0GX5X7BH6>
 - **Panel variant:** these boards ship with either an ILI9341 or an ST7789. This project defaults
   to the board it was developed on: **ST7789 with colour inversion off**. See
   [Panel variants](#panel-variants) if your picture looks wrong.
@@ -19,11 +20,9 @@ No extra parts are needed. A microphone for automatic beat detection is planned 
 
 ## Quick start
 
-`arduino-cli` requires the folder name to match the sketch name, so clone into `cyd-maxx1`:
-
 ```sh
 brew install arduino-cli          # or see https://arduino.github.io/arduino-cli/
-git clone https://github.com/digarok/maxx-1.git cyd-maxx1
+git clone https://github.com/digarok/cyd-maxx1.git
 cd cyd-maxx1
 make setup                        # once: installs the esp32 core and LovyanGFX (several hundred MB)
 make upload                       # build and flash; the serial port is auto-detected
