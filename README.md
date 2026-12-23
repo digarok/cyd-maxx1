@@ -161,3 +161,7 @@ you see.
 The skill's templates default to `PANEL=st7789` with inversion on. This board needed inversion
 off, which is why this project's `Makefile` and `display.h` add the `INVERT` option. If a new
 project comes up as a photo negative, that is the first thing to change.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
