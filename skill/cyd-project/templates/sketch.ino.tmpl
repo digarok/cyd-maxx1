@@ -1,0 +1,37 @@
+// __NAME__: CYD starter. Double-buffered sprite + touch. Replace draw() with your app.
+#include "display.h"
+
+LGFX lcd;
+LGFX_Sprite canvas(&lcd);  // 8-bit off-screen buffer (320x240 = 75 KB); 16-bit would not fit in heap
+
+constexpr int W = 320, H = 240;
+
+void draw(uint32_t now) {
+  canvas.fillScreen(TFT_BLACK);
+  canvas.setTextColor(TFT_WHITE);
+  canvas.setTextSize(3);
+  canvas.setCursor(20, 100);
+  canvas.print("Hello, CYD!");
+}
+
+void setup() {
+  Serial.begin(115200);
+  // Onboard RGB LED is active-low; keep it off.
+  for (int pin : {4, 16, 17}) { pinMode(pin, OUTPUT); digitalWrite(pin, HIGH); }
+
+  lcd.init();
+  lcd.setRotation(1);  // landscape, USB port on the left
+  lcd.setBrightness(200);
+  canvas.setColorDepth(8);
+  if (!canvas.createSprite(W, H)) Serial.println("sprite alloc failed");
+  Serial.println("__NAME__ running");
+}
+
+void loop() {
+  lgfx::touch_point_t tp;
+  if (lcd.getTouch(&tp)) {
+    // tp.x / tp.y are only rough until calibrated (see SKILL.md); fine for tap detection.
+  }
+  draw(millis());
+  canvas.pushSprite(0, 0);
+}
